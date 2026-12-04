@@ -24,15 +24,25 @@
 }
 
 .product-details__header {
-  margin-bottom: var(--spacing-medium);
+  margin-bottom: 0;
+}
+
+.product-details__header .pdp-header__title {
+  margin: 0;
 }
 
 .product-details__price {
-  margin-top: var(--spacing-medium);
+  margin-top: var(--spacing-small);
 }
 
 .product-details__gallery .pdp-carousel {
-  max-height: 60vh;
+  max-height: 80vh;
+}
+
+.product-details__gallery .pdp-carousel__wrapper {
+  aspect-ratio: 4 / 5;
+  height: auto;
+  max-height: 80vh;
 }
 
 .product-details__gallery .pdp-carousel--thumbnailsRow {
@@ -47,20 +57,27 @@
 
 
 .product-details__configuration {
-  grid-column: 1 / span 4;
   display: grid;
-  grid-auto-flow: row;
-  gap: var(--grid-1-gutters);
-  grid-auto-rows: max-content;
-  margin-bottom: var(--spacing-xxbig);
-  margin-top: var(--spacing-big);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-small);
+  margin-bottom: var(--spacing-medium);
+  margin-top: var(--spacing-medium);
+}
+
+.product-details__options {
+  grid-column: 1 / -1;
+}
+
+.product-details__quantity {
+  grid-column: 1;
+  max-width: 18rem;
 }
 
 .product-details__buttons {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--grid-1-gutters);
-  grid-auto-rows: max-content;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-small);
+  grid-column: 1 / -1;
 }
 
 .product-details__buttons > div {
@@ -90,7 +107,11 @@
 
   .product-details__right-column {
     grid-column: 7 / span 5;
-    padding-top: var(--spacing-medium);
+    padding-top: 0;
+  }
+
+  .product-details__header .pdp-header__title {
+    margin-top: 1.2rem;
   }
 
   .product-details__right-column .product-details__gallery {
@@ -98,21 +119,29 @@
   }
 
   .product-details__configuration {
-    grid-template-columns: repeat(var(--grid-1-columns), 1fr);
-    gap: var(--grid-1-gutters);
-    margin-top: var(--spacing-xxbig);
-  }
-
-  .product-details__options {
-    grid-column: 1 / span 4;
-  }
-
-  .product-details__buttons {
-    grid-column: 1 / span 4;
+    grid-template-columns: minmax(0, 18rem) max-content;
+    align-items: center;
+    gap: var(--spacing-small);
+    margin-top: var(--spacing-medium);
   }
 
   .product-details__quantity {
-    grid-column: 1 / span 2;
+    grid-column: 1;
+  }
+
+  .product-details__buttons {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .product-details__configuration {
+    grid-template-columns: minmax(0, 18rem) max-content;
+    align-items: center;
+  }
+
+  .product-details__buttons {
+    grid-column: 2;
   }
 }
 
