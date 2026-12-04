@@ -77,6 +77,10 @@ jobs:
     steps:
       - name: Check shards result
         run: |
+          if [ "${{ needs.cypress-paas-groups.result }}" = "skipped" ]; then
+            echo "PaaS test shards are intentionally skipped on forks; no tests were run."
+            exit 0
+          fi
           if [ "${{ needs.cypress-paas-groups.result }}" != "success" ]; then
             echo "One or more test shards failed: ${{ needs.cypress-paas-groups.result }}"
             exit 1
