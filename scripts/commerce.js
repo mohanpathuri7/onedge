@@ -629,7 +629,16 @@ export async function commerceEndpointWithQueryParams() {
 function getSkuFromUrl() {
   const path = window.location.pathname;
   const result = path.match(/\/products\/[\w|-]+\/([\w|-]+)$/);
-  return result?.[1];
+  if (result) return result[1].toUpperCase();
+
+  if (
+    ['localhost', '127.0.0.1'].includes(window.location.hostname)
+    && /\/products\/default\/?$/.test(path)
+  ) {
+    return new URLSearchParams(window.location.search).get('sku')?.toUpperCase() || null;
+  }
+
+  return null;
 }
 
 /**

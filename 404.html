@@ -25,6 +25,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta property="og:title" content="Page not found">
   <script nonce="aem" type="module">
+    if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+      const productPath = window.location.pathname.match(/^\/products\/[^/]+\/([^/]+)\/?$/);
+      if (productPath) {
+        const templateUrl = new URL('/products/default', window.location.origin);
+        templateUrl.search = window.location.search;
+        templateUrl.searchParams.set('sku', productPath[1]);
+        window.location.replace(templateUrl.href);
+      }
+    }
+  </script>
+  <script nonce="aem" type="module">
     await fetch('/metadata.json')
       .then((res) => res.json())
       .then(({ data = [] }) => {

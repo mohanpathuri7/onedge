@@ -1,3 +1,6 @@
 # Hide generated/vendored files from GitHub diffs and language stats
 scripts/__dropins__/** linguist-generated=true
 package-lock.json linguist-generated=true
+
+*.js text eol=lf
+*.mjs text eol=lf
