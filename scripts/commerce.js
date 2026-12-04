@@ -631,10 +631,7 @@ function getSkuFromUrl() {
   const result = path.match(/\/products\/[\w|-]+\/([\w|-]+)$/);
   if (result) return result[1].toUpperCase();
 
-  if (
-    ['localhost', '127.0.0.1'].includes(window.location.hostname)
-    && /\/products\/default\/?$/.test(path)
-  ) {
+  if (/\/products\/default\/?$/.test(path)) {
     return new URLSearchParams(window.location.search).get('sku')?.toUpperCase() || null;
   }
 
